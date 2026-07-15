@@ -1,0 +1,14 @@
+{
+  "extensionName": {
+    "message": "PageRescue — Dead Page Recovery"
+  },
+  "extensionDescription": {
+    "message": "Recover failed and missing webpages with archives, replacement searches, retries, and optional bookmark repair."
+  },
+  "actionTitle": {
+    "message": "Rescue this page"
+  },
+  "commandDescription": {
+    "message": "Open PageRescue for the current page"
+  }
+}

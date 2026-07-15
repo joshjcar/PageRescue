@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>PageRescue</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="rescue.css">
+</head>
+<body>
+  <main class="shell" aria-labelledby="page-title">
+    <header class="topbar">
+      <a class="brand" href="../options/options.html" aria-label="Open PageRescue settings">
+        <img src="../icons/icon48.png" width="32" height="32" alt="">
+        <span>PageRescue</span>
+      </a>
+      <button id="copy-url" class="button button-quiet" type="button">Copy original URL</button>
+    </header>
+
+    <section id="loading-panel" class="hero card" aria-live="polite">
+      <div class="loader" aria-hidden="true"></div>
+      <p>Loading rescue session…</p>
+    </section>
+
+    <section id="error-panel" class="hero card hidden" role="alert">
+      <p class="eyebrow">Session unavailable</p>
+      <h1 id="session-error-title">This rescue session could not be opened</h1>
+      <p id="session-error-message" class="muted"></p>
+      <a class="button button-primary" href="../options/options.html">Open settings</a>
+    </section>
+
+    <div id="content" class="hidden">
+      <section class="hero card">
+        <div class="status-icon" aria-hidden="true">
+          <span></span>
+        </div>
+        <p class="eyebrow">Dead page detected</p>
+        <h1 id="page-title">This page could not be loaded</h1>
+        <p id="cause" class="cause"></p>
+        <div class="url-box">
+          <span id="hostname" class="hostname"></span>
+          <span id="original-url" class="original-url"></span>
+        </div>
+        <div class="actions">
+          <button id="retry" class="button button-primary" type="button">Try the original page again</button>
+          <button id="go-back" class="button button-secondary" type="button">Go back</button>
+          <button id="open-home" class="button button-secondary" type="button">Open website home</button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card feature-card archive-card">
+          <div class="feature-heading">
+            <div>
+              <p class="eyebrow">Best recovery option</p>
+              <h2>Find an archived copy</h2>
+            </div>
+            <span class="provider">Internet Archive</span>
+          </div>
+          <p>The URL is sent to the Internet Archive only after you press the button below.</p>
+
+          <div id="archive-idle">
+            <button id="check-archive" class="button button-primary full-width" type="button">Check the Wayback Machine</button>
+          </div>
+
+          <div id="archive-loading" class="inline-status hidden" aria-live="polite">
+            <div class="loader small" aria-hidden="true"></div>
+            <span>Checking available captures…</span>
+          </div>
+
+          <div id="archive-found" class="result-box success hidden" aria-live="polite">
+            <strong>Archived copy found</strong>
+            <span id="capture-date"></span>
+            <div class="stacked-actions">
+              <button id="open-snapshot" class="button button-primary full-width" type="button">Open archived copy</button>
+              <button id="browse-captures" class="button button-secondary full-width" type="button">Browse all captures</button>
+            </div>
+          </div>
+
+          <div id="archive-missing" class="result-box hidden" aria-live="polite">
+            <strong>No accessible capture was found</strong>
+            <span>The page may never have been archived, or the archive may be temporarily unavailable.</span>
+            <button id="browse-captures-missing" class="button button-secondary full-width" type="button">Check the capture timeline</button>
+          </div>
+
+          <div id="archive-error" class="result-box danger hidden" role="alert">
+            <strong>Archive lookup failed</strong>
+            <span id="archive-error-message"></span>
+            <button id="retry-archive" class="button button-secondary full-width" type="button">Try again</button>
+          </div>
+        </article>
+
+        <article class="card feature-card">
+          <div class="feature-heading">
+            <div>
+              <p class="eyebrow">Find a replacement</p>
+              <h2>Search for the moved page</h2>
+            </div>
+            <span id="search-provider" class="provider"></span>
+          </div>
+          <p>Searches open only when selected. PageRescue does not send them automatically.</p>
+          <div class="search-actions">
+            <button id="search-page" class="search-button" type="button">
+              <strong>Search by page name</strong>
+              <span id="search-page-hint"></span>
+            </button>
+            <button id="search-site" class="search-button" type="button">
+              <strong>Search only this website</strong>
+              <span>Useful when the page was moved to a new path.</span>
+            </button>
+            <button id="search-exact" class="search-button" type="button">
+              <strong>Search the exact old URL</strong>
+              <span>Useful for mirrors, citations, and discussions.</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <section class="card bookmark-card">
+        <div class="feature-heading">
+          <div>
+            <p class="eyebrow">Optional repair</p>
+            <h2>Replace broken bookmarks</h2>
+          </div>
+          <span class="provider">Permission requested only when used</span>
+        </div>
+        <p>Find bookmarks that exactly match the dead URL and replace them with an archive or a new live address.</p>
+
+        <div class="bookmark-controls">
+          <label for="replacement-url">Replacement URL</label>
+          <input id="replacement-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/new-page">
+          <div class="actions compact">
+            <button id="find-bookmarks" class="button button-secondary" type="button">Find matching bookmarks</button>
+            <button id="update-bookmarks" class="button button-primary" type="button" disabled>Replace bookmarks</button>
+          </div>
+          <p id="bookmark-status" class="field-status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <footer>
+        <span>PageRescue performs no analytics and stores rescue history only when enabled.</span>
+        <nav aria-label="PageRescue links">
+          <a href="../options/options.html">Settings</a>
+          <a href="../privacy/privacy.html">Privacy</a>
+        </nav>
+      </footer>
+    </div>
+  </main>
+
+  <script type="module" src="rescue.js"></script>
+</body>
+</html>

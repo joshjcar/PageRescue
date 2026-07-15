@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>PageRescue</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../icons/icon48.png" width="34" height="34" alt="">
+      <div>
+        <strong>PageRescue</strong>
+        <span>Dead page recovery</span>
+      </div>
+    </header>
+
+    <section class="page-card">
+      <span id="page-host">Current page</span>
+      <p id="page-url">Loading…</p>
+      <button id="rescue-current" class="primary" type="button">Rescue this page</button>
+      <p id="page-status" class="status" aria-live="polite"></p>
+    </section>
+
+    <label class="toggle-row">
+      <span>
+        <strong>Automatic rescue</strong>
+        <small>Network failures and missing pages</small>
+      </span>
+      <input id="auto-rescue" type="checkbox">
+      <span class="toggle" aria-hidden="true"></span>
+    </label>
+
+    <footer>
+      <button id="open-options" type="button">Settings</button>
+      <a href="../privacy/privacy.html" target="_blank" rel="noreferrer">Privacy</a>
+    </footer>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

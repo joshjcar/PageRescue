@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PageRescue settings screenshot</title>
+  <link rel="stylesheet" href="../options/options.css">
+  <style>
+    body { height: 800px; overflow: hidden; }
+    .shell { padding-top: 24px; }
+    .card { padding-top: 20px; padding-bottom: 20px; }
+    form { grid-template-columns: 1.25fr .75fr; align-items: start; }
+    form .card:first-child { grid-row: span 2; }
+    .save-bar { grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="page-header">
+      <div class="brand-block">
+        <img src="../icons/icon128.png" width="64" height="64" alt="">
+        <div><p class="eyebrow">PageRescue</p><h1>Settings</h1><p>Control which failures open the recovery page and what is stored locally.</p></div>
+      </div>
+      <span class="version">Version 1.0.0</span>
+    </header>
+    <form>
+      <section class="card">
+        <div class="section-heading"><div><h2>Automatic recovery</h2><p>PageRescue observes only top-level webpage navigations.</p></div></div>
+        <label class="setting master"><span><strong>Enable automatic rescue</strong><small>Redirect failed pages to PageRescue.</small></span><input type="checkbox" checked></label>
+        <div class="subsettings">
+          <label class="setting"><span><strong>Network failures</strong><small>DNS errors, refused connections, timeouts, and certificate errors.</small></span><input type="checkbox" checked></label>
+          <label class="setting"><span><strong>Missing or removed pages</strong><small>HTTP 404 and 410 responses.</small></span><input type="checkbox" checked></label>
+          <label class="setting"><span><strong>Legally unavailable pages</strong><small>HTTP 451 responses.</small></span><input type="checkbox" checked></label>
+          <label class="setting"><span><strong>Server errors</strong><small>HTTP 500–599 responses. Disabled by default.</small></span><input type="checkbox"></label>
+          <label class="setting"><span><strong>Ignore local and private network addresses</strong><small>Prevents interruptions on routers and intranet services.</small></span><input type="checkbox" checked></label>
+        </div>
+      </section>
+      <section class="card">
+        <div class="section-heading"><div><h2>Excluded websites</h2><p>Do not automatically activate on these domains.</p></div></div>
+        <label class="field"><span>One domain per line</span><textarea rows="5" placeholder="example.com&#10;internal.company"></textarea></label>
+      </section>
+      <section class="card">
+        <div class="section-heading"><div><h2>Search and local storage</h2><p>External requests require a click.</p></div></div>
+        <label class="field"><span>Preferred search engine</span><select><option>Google</option></select></label>
+        <label class="setting"><span><strong>Keep a local rescue history</strong><small>Disabled by default.</small></span><input type="checkbox"></label>
+      </section>
+      <div class="save-bar"><span class="status success">Settings saved.</span><button class="button primary" type="button">Save settings</button></div>
+    </form>
+  </main>
+</body>
+</html>

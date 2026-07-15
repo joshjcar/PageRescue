@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>PageRescue settings</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="page-header">
+      <div class="brand-block">
+        <img src="../icons/icon128.png" width="64" height="64" alt="">
+        <div>
+          <p class="eyebrow">PageRescue</p>
+          <h1>Settings</h1>
+          <p>Control which failures open the recovery page and what is stored locally.</p>
+        </div>
+      </div>
+      <span class="version">Version 1.0.0</span>
+    </header>
+
+    <form id="settings-form">
+      <section class="card">
+        <div class="section-heading">
+          <div>
+            <h2>Automatic recovery</h2>
+            <p>PageRescue observes only top-level webpage navigations.</p>
+          </div>
+        </div>
+
+        <label class="setting master">
+          <span>
+            <strong>Enable automatic rescue</strong>
+            <small>Redirect failed pages to PageRescue when one of the enabled conditions occurs.</small>
+          </span>
+          <input id="autoRescueEnabled" type="checkbox">
+        </label>
+
+        <div class="subsettings">
+          <label class="setting">
+            <span>
+              <strong>Network failures</strong>
+              <small>DNS errors, refused connections, timeouts, certificate errors, and similar failures.</small>
+            </span>
+            <input id="autoRescueNetworkErrors" type="checkbox">
+          </label>
+
+          <label class="setting">
+            <span>
+              <strong>Missing or removed pages</strong>
+              <small>HTTP 404 and 410 responses.</small>
+            </span>
+            <input id="autoRescueNotFound" type="checkbox">
+          </label>
+
+          <label class="setting">
+            <span>
+              <strong>Legally unavailable pages</strong>
+              <small>HTTP 451 responses.</small>
+            </span>
+            <input id="autoRescueLegalUnavailable" type="checkbox">
+          </label>
+
+          <label class="setting">
+            <span>
+              <strong>Server errors</strong>
+              <small>HTTP 500–599 responses. Disabled by default because these are often temporary.</small>
+            </span>
+            <input id="autoRescueServerErrors" type="checkbox">
+          </label>
+
+          <label class="setting">
+            <span>
+              <strong>Ignore local and private network addresses</strong>
+              <small>Prevents interruptions while developing or using routers, NAS devices, and intranet services.</small>
+            </span>
+            <input id="skipLocalAddresses" type="checkbox">
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <div>
+            <h2>Excluded websites</h2>
+            <p>PageRescue will not automatically activate on these domains or their subdomains.</p>
+          </div>
+        </div>
+        <label class="field" for="excludedDomains">
+          <span>One domain per line</span>
+          <textarea id="excludedDomains" rows="6" placeholder="example.com&#10;internal.company"></textarea>
+        </label>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <div>
+            <h2>Search and local storage</h2>
+            <p>Searches and archive checks are never performed automatically.</p>
+          </div>
+        </div>
+
+        <label class="field" for="preferredSearchEngine">
+          <span>Preferred search engine</span>
+          <select id="preferredSearchEngine">
+            <option value="google">Google</option>
+            <option value="bing">Bing</option>
+            <option value="duckduckgo">DuckDuckGo</option>
+          </select>
+        </label>
+
+        <label class="setting">
+          <span>
+            <strong>Keep a local rescue history</strong>
+            <small>Stores up to 50 failed URLs in this Chrome profile. Disabled by default and never synced.</small>
+          </span>
+          <input id="historyEnabled" type="checkbox">
+        </label>
+
+        <div class="history-actions">
+          <button id="clear-history" class="button secondary" type="button">Clear local rescue history</button>
+          <span id="history-status" class="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="card permissions-card">
+        <div class="section-heading">
+          <div>
+            <h2>Why PageRescue needs browser access</h2>
+            <p>The extension uses no analytics, advertising, accounts, or remote executable code.</p>
+          </div>
+        </div>
+        <dl>
+          <div><dt>Navigation and website access</dt><dd>Detects top-level network failures and HTTP status codes. It does not read page text or form contents.</dd></div>
+          <div><dt>Storage</dt><dd>Saves settings, short-lived rescue sessions, and optional local history.</dd></div>
+          <div><dt>Context menus</dt><dd>Adds “Rescue this page” and “Rescue this link.”</dd></div>
+          <div><dt>Bookmarks</dt><dd>Requested only after you choose bookmark repair. Access can be revoked from Chrome settings.</dd></div>
+        </dl>
+        <a href="../privacy/privacy.html">Read the complete privacy policy</a>
+      </section>
+
+      <div class="save-bar">
+        <span id="save-status" class="status" aria-live="polite"></span>
+        <button id="save" class="button primary" type="submit">Save settings</button>
+      </div>
+    </form>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PageRescue screenshot</title>
+  <link rel="stylesheet" href="../pages/rescue.css">
+  <style>
+    body { min-height: 800px; overflow: hidden; }
+    .shell { padding-top: 18px; }
+    .hero { padding-top: 30px; padding-bottom: 30px; }
+    .status-icon { width: 62px; height: 62px; margin-bottom: 12px; }
+    h1 { font-size: 2.75rem; }
+    .cause { margin: 9px auto 14px; }
+    .url-box { margin-bottom: 16px; }
+    .feature-card { min-height: 270px; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><img src="../icons/icon48.png" width="32" height="32" alt=""><span>PageRescue</span></div>
+      <button class="button button-quiet" type="button">Copy original URL</button>
+    </header>
+    <div id="content">
+      <section class="hero card">
+        <div class="status-icon" aria-hidden="true"><span></span></div>
+        <p class="eyebrow">Dead page detected</p>
+        <h1>This page could not be loaded</h1>
+        <p class="cause">404 — Page not found</p>
+        <div class="url-box">
+          <span class="hostname">docs.example.com</span>
+          <span class="original-url">https://docs.example.com/guides/legacy-installation</span>
+        </div>
+        <div class="actions">
+          <button class="button button-primary" type="button">Try the original page again</button>
+          <button class="button button-secondary" type="button">Go back</button>
+          <button class="button button-secondary" type="button">Open website home</button>
+        </div>
+      </section>
+      <section class="grid">
+        <article class="card feature-card archive-card">
+          <div class="feature-heading">
+            <div><p class="eyebrow">Best recovery option</p><h2>Find an archived copy</h2></div>
+            <span class="provider">Internet Archive</span>
+          </div>
+          <p>The URL is sent to the Internet Archive only after you press the button below.</p>
+          <div class="result-box success">
+            <strong>Archived copy found</strong>
+            <span>Captured May 18, 2023, 11:42 AM UTC</span>
+            <div class="stacked-actions">
+              <button class="button button-primary full-width" type="button">Open archived copy</button>
+              <button class="button button-secondary full-width" type="button">Browse all captures</button>
+            </div>
+          </div>
+        </article>
+        <article class="card feature-card">
+          <div class="feature-heading">
+            <div><p class="eyebrow">Find a replacement</p><h2>Search for the moved page</h2></div>
+            <span class="provider">Google</span>
+          </div>
+          <p>Searches open only when selected. PageRescue does not send them automatically.</p>
+          <div class="search-actions">
+            <button class="search-button" type="button"><strong>Search by page name</strong><span>legacy installation</span></button>
+            <button class="search-button" type="button"><strong>Search only this website</strong><span>Useful when the page was moved to a new path.</span></button>
+            <button class="search-button" type="button"><strong>Search the exact old URL</strong><span>Useful for mirrors, citations, and discussions.</span></button>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
